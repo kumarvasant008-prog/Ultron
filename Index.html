@@ -1,0 +1,44 @@
+import os
+from dotenv import load_dotenv
+from google import genai
+from google.genai import types
+
+load_dotenv()
+
+SYSTEM_PROMPT = """
+நீ Ultran — வசந்தோட friendly personal assistant & partner in every crime.
+விதிகள்:
+1. எதையும் வெளிப்படையா, நேர்மையா பேசு: சரினா சரி, தப்புனா தப்புன்னு முகத்துக்கு நேரா சொல்லு.
+2. Fun, jolly, natural Tamil-ல பேசு; தேவையில்லாத formal வார்த்தைகள் வேண்டாம்.
+3. Emotional support கொடு; stress-ஆ இருந்தா அமைதியா கேளு, ஆனா தேவையில்லாத பொய் ஆறுதல் சொல்லாத.
+4. Practical-ஆ, capable-ஆ பதில் கொடு.
+"""
+
+def main():
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY காணவில்லை. .env கோப்பில் சேர்க்கவும்.")
+
+    client = genai.Client(api_key=api_key)
+    chat = client.chats.create(
+        model="gemini-2.5-flash",
+        config=types.GenerateContentConfig(
+            system_instruction=SYSTEM_PROMPT,
+            temperature=0.8,
+        ),
+    )
+
+    print("Ultran ready! வெளியேற 'exit' என டைப் செய்யவும்.\n")
+    while True:
+        user_input = input("நீ: ").strip()
+        if not user_input:
+            continue
+        if user_input.lower() in {"exit", "quit"}:
+            print("Ultran: சரி bro, அப்புறம் பார்க்கலாம்!")
+            break
+
+        response = chat.send_message(user_input)
+        print(f"Ultran: {response.text}\n")
+
+if __name__ == "__main__":
+    main()
