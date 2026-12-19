@@ -1,44 +1,36 @@
-import os
-from dotenv import load_dotenv
-from google import genai
-from google.genai import types
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ultran — Personal AI</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; height: 100dvh; display: flex; flex-direction: column; }
 
-load_dotenv()
+    header {
+      padding: 14px 18px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .title h1 { font-size: 1.15rem; color: #38bdf8; }
+    .title p { font-size: 0.75rem; color: #94a3b8; }
 
-SYSTEM_PROMPT = """
-நீ Ultran — வசந்தோட friendly personal assistant & partner in every crime.
-விதிகள்:
-1. எதையும் வெளிப்படையா, நேர்மையா பேசு: சரினா சரி, தப்புனா தப்புன்னு முகத்துக்கு நேரா சொல்லு.
-2. Fun, jolly, natural Tamil-ல பேசு; தேவையில்லாத formal வார்த்தைகள் வேண்டாம்.
-3. Emotional support கொடு; stress-ஆ இருந்தா அமைதியா கேளு, ஆனா தேவையில்லாத பொய் ஆறுதல் சொல்லாத.
-4. Practical-ஆ, capable-ஆ பதில் கொடு.
-"""
+    #key-btn {
+      background: #334155; color: #f8fafc; border: none;
+      padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; cursor: pointer;
+    }
 
-def main():
-    api_key = os.getenv("GEMINI_API_KEY")
-    if not api_key:
-        raise RuntimeError("GEMINI_API_KEY காணவில்லை. .env கோப்பில் சேர்க்கவும்.")
-
-    client = genai.Client(api_key=api_key)
-    chat = client.chats.create(
-        model="gemini-2.5-flash",
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_PROMPT,
-            temperature=0.8,
-        ),
-    )
-
-    print("Ultran ready! வெளியேற 'exit' என டைப் செய்யவும்.\n")
-    while True:
-        user_input = input("நீ: ").strip()
-        if not user_input:
-            continue
-        if user_input.lower() in {"exit", "quit"}:
-            print("Ultran: சரி bro, அப்புறம் பார்க்கலாம்!")
-            break
-
-        response = chat.send_message(user_input)
-        print(f"Ultran: {response.text}\n")
-
-if __name__ == "__main__":
-    main()
+    #chat-box {
+      flex: 1; overflow-y: auto; padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .msg {
+      max-width: 85%; padding: 10px 14px; border-radius: 14px;
+      line-height: 1.5; font-size: 0.95rem; white-space: pre-wrap; word-wrap: break-word;
+    }
+    .user { align-self: flex-end; background: #0284c7; color: #fff; border-bottom-right-radius: 4px; }
+    .bot { align-self: flex-start; background: #1e293b; border: 1px solid #334155;
